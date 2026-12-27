@@ -6,13 +6,19 @@ from pathlib import Path
 class QuoteSpider(scrapy.Spider):
     name = "quotes"
 
-    async def start(self):
-        urls = [
-            "https://citations.ouest-france.fr/citations-frantz-fanon-3320.html"
-        ]
+    # Replaces the start() method, call these urls and parse() automatically
+    start_urls = [
+        "https://citations.ouest-france.fr/citations-frantz-fanon-3320.html"
+    ]
 
-        for url in urls:
-            yield scrapy.Request(url,callback=self.parse)
+
+    # async def start(self):
+    #     urls = [
+    #         "https://citations.ouest-france.fr/citations-frantz-fanon-3320.html"
+    #     ]
+
+    #     for url in urls:
+    #         yield scrapy.Request(url,callback=self.parse)
 
     def parse(self,response:TextResponse):
         name = self.get_name_from_url(response.url)
