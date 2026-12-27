@@ -87,3 +87,8 @@ DOWNLOAD_DELAY = 1
 DOWNLOADER_MIDDLEWARE_RESPONSE_EXCEPTIONS = True
 FEED_EXPORT_ENCODING = "utf-8"
 FEED_MODE = "create"
+
+# Read : https://docs.scrapy.org/en/latest/intro/tutorial.html#crawling-faster-for-this-tutorial
+DOWNLOAD_SLOTS = {
+    "citations.ouest-france.fr": {"concurrency": 16, "delay": 0.1},
+}
